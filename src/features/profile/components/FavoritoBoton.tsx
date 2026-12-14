@@ -1,15 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useFavorito } from "../hooks/useFavorito";
 
-// Componente de CLIENTE: corre en el navegador, por eso puede usar useState y onClick.
-// El resto de la página sigue siendo de servidor.
-export default function FavoritoBoton() {
-  const [esFavorito, setEsFavorito] = useState(false);
+// Componente de CLIENTE: solo dibuja el botón. La lógica está en el hook.
+export default function FavoritoBoton({ perfumeId }: { perfumeId: string }) {
+  const { esFavorito, alternar } = useFavorito(perfumeId);
 
-  return (
-    <button onClick={() => setEsFavorito(!esFavorito)}>
-      {esFavorito ? "★" : "☆"} Favorito
-    </button>
-  );
+  return <button onClick={alternar}>{esFavorito ? "★" : "☆"} Favorito</button>;
 }
