@@ -1,28 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import FavoritoBoton from "@/components/FavoritoBoton";
+import PerfumeCard from "@/features/profile/components/PerfumeCard";
+import { obtenerPerfil } from "@/features/profile/api/obtenerPerfil";
 import { plural } from "@/lib/plural";
-
-const API_URL = "https://api.miaromi.app/api/v1";
-
-type Perfil = {
-  nickname: string;
-  perfumeCount: number;
-  followerCount: number;
-  followingCount: number;
-  collection: { perfumeId: string; name: string; brand: string }[];
-};
-
-// Se ejecuta en el servidor: no necesita estados ni useEffect
-async function obtenerPerfil(nickname: string): Promise<Perfil> {
-  const respuesta = await fetch(`${API_URL}/users/${encodeURIComponent(nickname)}`, {
-    cache: "no-store",
-  });
-  if (respuesta.status === 404) notFound();
-  if (!respuesta.ok) throw new Error("No se pudo cargar el perfil");
-  const cuerpo = await respuesta.json();
-  return cuerpo.data;
-}
 
 // Define el título y la vista previa al compartir el enlace (WhatsApp, Google).
 // El fetch se repite con los mismos datos que la página, y Next lo reutiliza.
@@ -33,6 +13,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { nickname } = await params;
   const perfil = await obtenerPerfil(nickname);
+  if (!perfil) notFound();
   const descripcion = `${plural(perfil.perfumeCount, "perfume", "perfumes")} · ${plural(perfil.followerCount, "seguidor", "seguidores")} en Aromi`;
 
   return {
@@ -53,6 +34,7 @@ export default async function PerfilPage({
 }) {
   const { nickname } = await params;
   const perfil = await obtenerPerfil(nickname);
+  if (!perfil) notFound();
 
   return (
     <main>
@@ -66,13 +48,7 @@ export default async function PerfilPage({
       {perfil.collection.length === 0 && <p>Aún no hay perfumes visibles.</p>}
       <ul className="coleccion">
         {perfil.collection.map((perfume) => (
-          <li key={perfume.perfumeId} className="perfume">
-            <div>
-              <strong>{perfume.name}</strong>
-              <span className="marca">{perfume.brand}</span>
-            </div>
-            <FavoritoBoton />
-          </li>
+          <PerfumeCard key={perfume.perfumeId} perfume={perfume} />
         ))}
       </ul>
     </main>
