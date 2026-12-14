@@ -9,7 +9,7 @@ export default function PerfumeCard({ perfume }: { perfume: Perfil["collection"]
         <strong>{perfume.name}</strong>
         <span className="marca">{perfume.brand}</span>
       </div>
-      <FavoritoBoton />
+      <FavoritoBoton perfumeId={perfume.perfumeId} />
     </li>
   );
 }
