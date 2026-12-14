@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ContinuaEnApp from "@/features/profile/components/ContinuaEnApp";
+import Encabezado from "@/features/profile/components/Encabezado";
 import PerfumeCard from "@/features/profile/components/PerfumeCard";
 import { obtenerPerfil } from "@/features/profile/api/obtenerPerfil";
 import { plural } from "@/lib/plural";
@@ -41,11 +42,7 @@ export default async function PerfilPage({
 
   return (
     <main>
-      <h1>@{perfil.nickname}</h1>
-      <p className="resumen">
-        {plural(perfil.perfumeCount, "perfume", "perfumes")} ·{" "}
-        {plural(perfil.followerCount, "seguidor", "seguidores")} · {perfil.followingCount} siguiendo
-      </p>
+      <Encabezado perfil={perfil} />
 
       {/* La colección oculta tampoco debe revelar el favorito */}
       {perfil.showCollection && perfil.favoritePerfume && (

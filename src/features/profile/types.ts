@@ -6,5 +6,7 @@ export type Perfil = {
   followingCount: number;
   collection: { perfumeId: string; name: string; brand: string }[];
   showCollection: boolean;
+  isPremium: boolean;
+  communityStreakRank: number | null;
   favoritePerfume: { name: string; brand: string } | null;
 };
