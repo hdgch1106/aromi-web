@@ -47,13 +47,27 @@ export default async function PerfilPage({
         {plural(perfil.followerCount, "seguidor", "seguidores")} · {perfil.followingCount} siguiendo
       </p>
 
+      {/* La colección oculta tampoco debe revelar el favorito */}
+      {perfil.showCollection && perfil.favoritePerfume && (
+        <section>
+          <h2>Su perfume favorito</h2>
+          <strong>{perfil.favoritePerfume.name}</strong>
+          <span className="marca">{perfil.favoritePerfume.brand}</span>
+        </section>
+      )}
+
       <h2>Su colección</h2>
-      {perfil.collection.length === 0 && <p>Aún no hay perfumes visibles.</p>}
-      <ul className="coleccion">
-        {perfil.collection.map((perfume) => (
-          <PerfumeCard key={perfume.perfumeId} perfume={perfume} />
-        ))}
-      </ul>
+      {!perfil.showCollection ? (
+        <p>Esta persona comparte su perfil y mantiene su colección privada.</p>
+      ) : perfil.collection.length === 0 ? (
+        <p>Aún no hay perfumes visibles.</p>
+      ) : (
+        <ul className="coleccion">
+          {perfil.collection.map((perfume) => (
+            <PerfumeCard key={perfume.perfumeId} perfume={perfume} />
+          ))}
+        </ul>
+      )}
 
       <ContinuaEnApp nickname={perfil.nickname} />
     </main>
