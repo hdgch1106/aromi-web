@@ -83,3 +83,24 @@ button {
   font: inherit;
   cursor: pointer;
 }
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.boton {
+  padding: 10px 18px;
+  background: var(--acento);
+  color: var(--fondo);
+  border: 1px solid var(--acento);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.boton.secundario {
+  background: transparent;
+  color: var(--acento);
+}

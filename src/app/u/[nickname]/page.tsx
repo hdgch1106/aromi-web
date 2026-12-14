@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import ContinuaEnApp from "@/features/profile/components/ContinuaEnApp";
 import PerfumeCard from "@/features/profile/components/PerfumeCard";
 import { obtenerPerfil } from "@/features/profile/api/obtenerPerfil";
 import { plural } from "@/lib/plural";
@@ -19,6 +20,8 @@ export async function generateMetadata({
   return {
     title: `@${perfil.nickname} | Aromi`,
     description: descripcion,
+    // Son perfiles de personas: que los buscadores no los guarden
+    robots: { index: false, follow: false },
     openGraph: {
       title: `@${perfil.nickname} | Aromi`,
       description: descripcion,
@@ -51,6 +54,8 @@ export default async function PerfilPage({
           <PerfumeCard key={perfume.perfumeId} perfume={perfume} />
         ))}
       </ul>
+
+      <ContinuaEnApp nickname={perfil.nickname} />
     </main>
   );
 }
