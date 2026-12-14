@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ContinuaEnApp from "@/features/profile/components/ContinuaEnApp";
 import Encabezado from "@/features/profile/components/Encabezado";
+import Logros from "@/features/profile/components/Logros";
 import PerfumeCard from "@/features/profile/components/PerfumeCard";
 import { obtenerPerfil } from "@/features/profile/api/obtenerPerfil";
 import { plural } from "@/lib/plural";
@@ -43,6 +44,7 @@ export default async function PerfilPage({
   return (
     <main>
       <Encabezado perfil={perfil} />
+      <Logros achievements={perfil.achievements} />
 
       {/* La colección oculta tampoco debe revelar el favorito */}
       {perfil.showCollection && perfil.favoritePerfume && (
