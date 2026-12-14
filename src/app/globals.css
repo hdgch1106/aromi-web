@@ -113,3 +113,13 @@ button {
   font-size: 0.8rem;
   vertical-align: middle;
 }
+
+.logro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
